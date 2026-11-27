@@ -1,10 +1,18 @@
 {
   "public": {
     "default": {
-      "commerce-core-endpoint": "https://www.aemshop.net/graphql",
-      "commerce-endpoint": "https://www.aemshop.net/cs-graphql",
-      "commerce-assets-enabled": true,
+      "commerce-core-endpoint": "https://na1-sandbox.api.commerce.adobe.com/TcvPqpzQp1aRq3ohMQt2ct/graphql",
+      "commerce-endpoint": "https://na1-sandbox.api.commerce.adobe.com/TcvPqpzQp1aRq3ohMQt2ct/graphql",
+      "commerce-assets-enabled": false,
       "commerce-free-gifts-enabled": true,
+      "alm-my-courses-url": "https://285361-473chartreusepike.adobeioruntime.net/api/v1/web/sebrae-alm/my-courses",
+      "alm-connect-url": "https://285361-473chartreusepike.adobeioruntime.net/api/v1/web/sebrae-alm/alm-connect",
+      "alm-client-id": "93fe515a-8773-4ae4-b73f-236997aa6921",
+      "alm-base-url": "https://learningmanager.adobe.com",
+      "alm-sso-idp-url": "https://dev-533cjwwlbzw8n64k.us.auth0.com/samlp/NPZeU4D05RRdDS5nW0g5Drq9T4PkzNQd",
+      "sso-domain": "dev-533cjwwlbzw8n64k.us.auth0.com",
+      "sso-client-id": "y6NYpJRQo0gYkxaxSI7da0YuRRj2d0PJ",
+      "sso-login-url": "https://285361-473chartreusepike.adobeioruntime.net/api/v1/web/sebrae-alm/sso-login",
       "headers": {
         "all": {
           "Store": "default"
@@ -12,9 +20,7 @@
         "cs": {
           "Magento-Store-Code": "main_website_store",
           "Magento-Store-View-Code": "default",
-          "Magento-Website-Code": "base",
-          "x-api-key": "4dfa19c9fe6f4cccade55cc5b3da94f7",
-          "Magento-Environment-Id": "f38a0de0-764b-41fa-bd2c-5bc2f3c7b39a"
+          "Magento-Website-Code": "base"
         }
       },
       "analytics": {
@@ -22,16 +28,11 @@
         "aep-datastream-id": null,
         "base-currency-code": "USD",
         "environment": "Testing",
-        "environment-id": "f38a0de0-764b-41fa-bd2c-5bc2f3c7b39a",
         "store-code": "main_website_store",
-        "store-id": 1,
         "store-name": "Main Website Store",
-        "store-url": "https://www.aemshop.net",
         "store-view-code": "default",
-        "store-view-id": 1,
         "store-view-name": "Default Store View",
         "website-code": "base",
-        "website-id": 1,
         "website-name": "Main Website"
       },
       "plugins": {
