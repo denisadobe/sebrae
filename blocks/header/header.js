@@ -102,9 +102,12 @@ function buildUtility(section) {
   return el('div', 'nav-utility', inner);
 }
 
+// commerce branch: the header search lists catalog products (product-list-page reads ?q=)
+const SEARCH_PAGE = '/loja/cursos';
+
 function buildSearch(placeholder) {
   const form = el('form', 'nav-search');
-  form.action = 'https://sebrae.com.br/resultado-de-busca';
+  form.action = SEARCH_PAGE;
   form.method = 'get';
   form.setAttribute('role', 'search');
   const label = el('label', 'nav-search-label', placeholder);
@@ -112,13 +115,25 @@ function buildSearch(placeholder) {
   const input = el('input', 'nav-search-input');
   input.id = 'nav-search-input';
   input.type = 'search';
-  input.name = 'term';
+  input.name = 'q';
   input.placeholder = placeholder;
   input.autocomplete = 'off';
+  input.value = window.location.pathname.endsWith(SEARCH_PAGE)
+    ? new URLSearchParams(window.location.search).get('q') || '' : '';
   const submit = el('button', 'nav-search-submit', icon('search'));
   submit.type = 'submit';
   submit.setAttribute('aria-label', 'Buscar');
   form.append(label, input, submit);
+  form.addEventListener('submit', (e) => {
+    if (!input.value.trim()) e.preventDefault();
+  });
+  // live product suggestions: commerce code loads on first focus only
+  input.addEventListener('focus', () => {
+    import('../../scripts/search-suggest.js')
+      .then(({ default: addSuggestions }) => addSuggestions(form, SEARCH_PAGE))
+      // eslint-disable-next-line no-console
+      .catch((err) => console.error('search-suggest:', err));
+  }, { once: true });
   return form;
 }
 

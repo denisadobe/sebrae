@@ -21,6 +21,27 @@ const div = (name) => {
 
 const VISIBILITY = { attribute: 'visibility', in: ['Search', 'Catalog, Search'] };
 
+/**
+ * Scrolls the results into view and keeps them there while content above (showcases) is
+ * still loading, until the visitor scrolls on their own or the layout settles (max 4 s).
+ */
+function keepInView(target) {
+  const scroll = () => {
+    const nav = document.querySelector('header .nav-wrapper');
+    const offset = (nav?.getBoundingClientRect().bottom || 0) + 16;
+    window.scrollTo({ top: window.scrollY + target.getBoundingClientRect().top - offset });
+  };
+  const observer = new ResizeObserver(scroll);
+  const stop = () => {
+    observer.disconnect();
+    ['wheel', 'touchstart', 'keydown'].forEach((e) => window.removeEventListener(e, stop));
+  };
+  ['wheel', 'touchstart', 'keydown'].forEach((e) => window.addEventListener(e, stop, { passive: true }));
+  observer.observe(document.body);
+  setTimeout(stop, 4000);
+  requestAnimationFrame(scroll);
+}
+
 export default async function decorate(block) {
   const config = readBlockConfig(block);
   const category = (config.category || '').trim().replace(/^\/|\/$/g, '');
@@ -150,6 +171,8 @@ export default async function decorate(block) {
         },
       })(list),
     ]);
+    // header search lands here with ?q=: bring the results (not the showcases above) into view
+    if (phrase) keepInView(block.closest('.section') || block);
   } catch (error) {
     // eslint-disable-next-line no-console
     console.error('product-list-page:', error);

@@ -364,6 +364,96 @@ header .nav-search-input:focus {
   outline: none;
 }
 
+/* live product suggestions (scripts/search-suggest.js) */
+header .nav-suggest {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  z-index: 40;
+  box-sizing: border-box;
+  max-height: 70vh;
+  overflow-y: auto;
+  border-radius: var(--radius-m);
+  padding: 8px;
+  background-color: #fff;
+  box-shadow: var(--sebrae-shadow);
+}
+
+header .nav-search-open .nav-suggest {
+  top: calc(100% - 8px);
+  left: 16px;
+  right: 16px;
+}
+
+header .nav-suggest[hidden] {
+  display: none;
+}
+
+header .nav-suggest-status {
+  margin: 0;
+  padding: 8px;
+  color: var(--header-placeholder);
+  font-size: var(--body-font-size-xs);
+}
+
+header .nav-suggest-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+header .nav-suggest-link {
+  display: grid;
+  grid-template-columns: 64px 1fr auto;
+  gap: 12px;
+  align-items: center;
+  border-radius: var(--radius-s);
+  padding: 8px;
+  color: var(--sebrae-navy);
+  text-decoration: none;
+}
+
+header .nav-suggest-link:hover,
+header .nav-suggest-link:focus-visible {
+  background-color: #eef2ff;
+  outline: none;
+}
+
+header .nav-suggest-thumb {
+  width: 64px;
+  height: 36px;
+  border-radius: 4px;
+  background-color: #eef2ff;
+  object-fit: cover;
+}
+
+header .nav-suggest-name {
+  font-size: var(--body-font-size-s);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+header .nav-suggest-price {
+  font-size: var(--body-font-size-xs);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+header .nav-suggest-all {
+  display: block;
+  margin-top: 4px;
+  border-top: 1px solid #e3e8f4;
+  padding: 12px 8px 4px;
+  color: var(--sebrae-blue);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+header .nav-suggest-all[hidden] {
+  display: none;
+}
+
 header .nav-wrapper .nav-search-submit {
   position: absolute;
   top: 50%;
