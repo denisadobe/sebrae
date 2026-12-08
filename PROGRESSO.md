@@ -53,6 +53,15 @@ git log --oneline main..origin/commerce-area-logada        # deve vir vazio (já
 
 ## Pendências / a confirmar
 
+- **Busca unificada** (branch `busca-unificada`, sem merge ainda — 2026-12-08): bloco
+  `search-results` na página `/busca` (cursos do Commerce + páginas do AEM, abas) e
+  sugestões em dois grupos no header. O índice `/query-index.json` já está ligado na config
+  do site (exclui /loja, /products, nav, footer, /componentes, /busca; pula noindex).
+  Falta: enviar `/busca` ao DA + preview + publicar, publicar as 4 páginas de conteúdo
+  (/paginas/como-ser-mei, /paginas/como-funciona-o-mei, /paginas/formalizar-mei,
+  /conteudos/pesquisa-perfil-mei-2026) e então fazer o merge. Sem `/busca` publicada, o
+  merge deixaria o Enter da busca numa página 404.
+
 - Conferir o login e "Meus cursos" na URL da `main` (Auth0 callback e Redirect Domains do ALM).
 - Havia mais componentes e etapas planejados para depois do ALM. Eles ficaram só na conversa
   que se perdeu em 2026-10-16. Peça à pessoa responsável para relembrar e registre aqui.
