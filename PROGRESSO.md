@@ -34,9 +34,13 @@ git log --oneline main..origin/commerce-area-logada        # deve vir vazio (já
   endpoint para Core e Catalog Service e imagens servidas pelo Commerce:
   - PDP (`product-details`), PLP (`product-list-page`), carrinho (`commerce-cart`), mini-cart no
     header e `product-showcase`.
-  - **Busca no header** (2026-12-08): envia para `/loja/cursos?q=` (PLP, que rola até os
-    resultados) e mostra sugestões ao vivo do catálogo (`scripts/search-suggest.js`, escopo
-    `popover` do drop-in product-discovery, carregado só no primeiro foco do campo).
+  - **Busca unificada** (2026-12-08): o header sugere em dois grupos, Cursos (Commerce,
+    escopo `popover` do drop-in product-discovery) e Conteúdos (páginas do AEM), em
+    `scripts/search-suggest.js`. O Enter leva a `/busca?q=` (bloco `search-results` com abas
+    Tudo/Cursos/Conteúdos + `product-list-page`). Conteúdos vêm do índice `/query-index.json`
+    (`scripts/content-search.js`), configurado na config do site (query.yaml): só páginas
+    publicadas; exclui /loja, /products, nav, footer, /componentes, /busca; pula noindex.
+    `/busca` está no DA e publicada.
   - Área logada: `commerce-auth` (entrar/cadastro/senha), `commerce-account`, `commerce-order` e
     `commerce-checkout`. O checkout é expresso para carrinho virtual gratuito: sem endereço e com
     pagamento offline. Labels em pt-BR em `scripts/commerce-account-labels.js`. No header, o link
@@ -53,14 +57,6 @@ git log --oneline main..origin/commerce-area-logada        # deve vir vazio (já
 
 ## Pendências / a confirmar
 
-- **Busca unificada** (branch `busca-unificada`, sem merge ainda — 2026-12-08): bloco
-  `search-results` na página `/busca` (cursos do Commerce + páginas do AEM, abas) e
-  sugestões em dois grupos no header. O índice `/query-index.json` já está ligado na config
-  do site (exclui /loja, /products, nav, footer, /componentes, /busca; pula noindex).
-  Falta: enviar `/busca` ao DA + preview + publicar, publicar as 4 páginas de conteúdo
-  (/paginas/como-ser-mei, /paginas/como-funciona-o-mei, /paginas/formalizar-mei,
-  /conteudos/pesquisa-perfil-mei-2026) e então fazer o merge. Sem `/busca` publicada, o
-  merge deixaria o Enter da busca numa página 404.
 
 - Conferir o login e "Meus cursos" na URL da `main` (Auth0 callback e Redirect Domains do ALM).
 - Havia mais componentes e etapas planejados para depois do ALM. Eles ficaram só na conversa
