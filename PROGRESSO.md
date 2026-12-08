@@ -11,14 +11,15 @@ etapa, faça commit e push.
 
 ```sh
 git fetch origin '+refs/heads/*:refs/remotes/origin/*'   # o clone traz só a main
-git log --oneline main..origin/commerce-area-logada        # deve vir vazio (já foi para a main)
+git branch -r                                             # branches de trabalho em andamento
 ```
+
+Em 2026-12-08 todas as branches antigas já estavam na `main` e foram apagadas. Só ficou a `main`.
 
 ## Regras de trabalho
 
 - URL principal do site: `https://main--sebrae--denisadobe.aem.page` (desde 2026-11-27).
-  A branch `commerce-area-logada` já foi para a `main`. Faça o trabalho novo na `main` ou em
-  branches curtas.
+  Faça o trabalho novo na `main` ou em branches curtas. Depois do merge, apague a branch.
 - O `.env` de `alm-enrollment/` só existe na máquina local. Ele nunca vai para o Git nem para o chat.
 - Faça commits pequenos e use `git pull --rebase` antes do push. Nunca use `push --force`.
 - Não há `gh` CLI no ambiente do assistente. Merges na `main` são feitos com `git merge --no-ff`,
