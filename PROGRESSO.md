@@ -5,7 +5,7 @@ o repositório é clonado de novo (só a `main`), e o histórico de conversa e a
 se perdem. **Só sobrevive o que foi enviado ao GitHub.** Atualize este arquivo ao fim de cada
 etapa, faça commit e push.
 
-Última atualização: 2026-11-27
+Última atualização: 2026-12-08
 
 ## Ao começar uma sessão
 
@@ -34,6 +34,9 @@ git log --oneline main..origin/commerce-area-logada        # deve vir vazio (já
   endpoint para Core e Catalog Service e imagens servidas pelo Commerce:
   - PDP (`product-details`), PLP (`product-list-page`), carrinho (`commerce-cart`), mini-cart no
     header e `product-showcase`.
+  - **Busca no header** (2026-12-08): envia para `/loja/cursos?q=` (PLP, que rola até os
+    resultados) e mostra sugestões ao vivo do catálogo (`scripts/search-suggest.js`, escopo
+    `popover` do drop-in product-discovery, carregado só no primeiro foco do campo).
   - Área logada: `commerce-auth` (entrar/cadastro/senha), `commerce-account`, `commerce-order` e
     `commerce-checkout`. O checkout é expresso para carrinho virtual gratuito: sem endereço e com
     pagamento offline. Labels em pt-BR em `scripts/commerce-account-labels.js`. No header, o link
