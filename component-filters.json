@@ -37,7 +37,8 @@
       "commerce-account",
       "commerce-order",
       "commerce-checkout",
-      "alm-courses"
+      "alm-courses",
+      "search-results"
     ]
   },
   {

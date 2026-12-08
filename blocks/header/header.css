@@ -397,6 +397,26 @@ header .nav-suggest-status {
   font-size: var(--body-font-size-xs);
 }
 
+header .nav-suggest-status[hidden] {
+  display: none;
+}
+
+header .nav-suggest-heading {
+  margin: 0;
+  padding: 8px 8px 4px;
+  color: var(--header-placeholder);
+  font-size: var(--body-font-size-xs);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+header .nav-suggest-group + .nav-suggest-group {
+  margin-top: 4px;
+  border-top: 1px solid #e3e8f4;
+  padding-top: 4px;
+}
+
 header .nav-suggest-list {
   margin: 0;
   padding: 0;

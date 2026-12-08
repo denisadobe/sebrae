@@ -102,8 +102,9 @@ function buildUtility(section) {
   return el('div', 'nav-utility', inner);
 }
 
-// commerce branch: the header search lists catalog products (product-list-page reads ?q=)
-const SEARCH_PAGE = '/loja/cursos';
+// header search: /busca lists AEM pages (search-results) and Commerce products
+// (product-list-page); both read ?q=
+const SEARCH_PAGE = '/busca';
 
 function buildSearch(placeholder) {
   const form = el('form', 'nav-search');

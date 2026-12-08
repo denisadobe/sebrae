@@ -557,6 +557,26 @@
     ]
   },
   {
+    "id": "search-results",
+    "fields": [
+      {
+        "component": "text",
+        "name": "title",
+        "label": "Título",
+        "valueType": "string",
+        "value": "Resultados da busca"
+      },
+      {
+        "component": "text",
+        "name": "contentLimit",
+        "label": "Conteúdos na aba \"Tudo\"",
+        "valueType": "string",
+        "value": "3",
+        "description": "Quantas páginas aparecem antes de \"Ver todos os conteúdos\". Os cursos vêm do bloco Lista de produtos (Commerce) da mesma página."
+      }
+    ]
+  },
+  {
     "id": "stat",
     "fields": [
       {
