@@ -172,7 +172,10 @@ export default async function decorate(block) {
       })(list),
     ]);
     // header search lands here with ?q=: bring the results (not the showcases above) into view
-    if (phrase) keepInView(block.closest('.section') || block);
+    // (not on the /busca page, where the search-results block sits above with the pages)
+    if (phrase && !document.querySelector('.search-results')) {
+      keepInView(block.closest('.section') || block);
+    }
   } catch (error) {
     // eslint-disable-next-line no-console
     console.error('product-list-page:', error);

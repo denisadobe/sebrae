@@ -524,6 +524,26 @@
           }
         },
         {
+          "title": "Resultados da busca",
+          "id": "search-results",
+          "model": "search-results",
+          "plugins": {
+            "da": {
+              "unsafeHTML": "<div class=\"search-results\"><div><div>title</div><div>Resultados da busca</div></div><div><div>contentLimit</div><div>3</div></div></div>",
+              "fields": [
+                {
+                  "name": "title",
+                  "selector": "div:nth-child(1)>div:nth-child(2)"
+                },
+                {
+                  "name": "contentLimit",
+                  "selector": "div:nth-child(2)>div:nth-child(2)"
+                }
+              ]
+            }
+          }
+        },
+        {
           "title": "Números em destaque",
           "id": "stats",
           "model": "stats",

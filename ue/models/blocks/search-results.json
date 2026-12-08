@@ -1,0 +1,41 @@
+{
+  "definitions": [
+    {
+      "title": "Resultados da busca",
+      "id": "search-results",
+      "model": "search-results",
+      "plugins": {
+        "da": {
+          "unsafeHTML": "<div class=\"search-results\"><div><div>title</div><div>Resultados da busca</div></div><div><div>contentLimit</div><div>3</div></div></div>",
+          "fields": [
+            { "name": "title", "selector": "div:nth-child(1)>div:nth-child(2)" },
+            { "name": "contentLimit", "selector": "div:nth-child(2)>div:nth-child(2)" }
+          ]
+        }
+      }
+    }
+  ],
+  "models": [
+    {
+      "id": "search-results",
+      "fields": [
+        {
+          "component": "text",
+          "name": "title",
+          "label": "Título",
+          "valueType": "string",
+          "value": "Resultados da busca"
+        },
+        {
+          "component": "text",
+          "name": "contentLimit",
+          "label": "Conteúdos na aba \"Tudo\"",
+          "valueType": "string",
+          "value": "3",
+          "description": "Quantas páginas aparecem antes de \"Ver todos os conteúdos\". Os cursos vêm do bloco Lista de produtos (Commerce) da mesma página."
+        }
+      ]
+    }
+  ],
+  "filters": []
+}
